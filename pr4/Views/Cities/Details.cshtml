@@ -1,0 +1,52 @@
+@model City
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-controller="Cities" asp-action="Index">Города</a></li>
+        <li class="breadcrumb-item active">@Model.Name</li>
+    </ol>
+</nav>
+
+<div class="row mb-4">
+    <div class="col-md-5">
+        <img src="@Model.ImageUrl" class="img-fluid rounded shadow" alt="@Model.Name" />
+    </div>
+    <div class="col-md-7">
+        <h1>@Model.Name</h1>
+        <p class="text-muted">@Model.Region</p>
+        <p><strong>Население:</strong> @Model.Population.ToString("N0") чел.</p>
+        <h4>История</h4>
+        <p>@Model.History</p>
+        <h4>Герб</h4>
+        <p>@Model.CoatOfArmsDescription</p>
+    </div>
+</div>
+
+<h2 class="mb-3">Достопримечательности</h2>
+
+@if (!Model.Attractions.Any())
+{
+    <p class="text-muted">Достопримечательности пока не добавлены.</p>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+        @foreach (var attraction in Model.Attractions)
+        {
+            <div class="col">
+                <div class="card h-100">
+                    <img src="@attraction.ImageUrl" class="card-img-top attraction-card-img" alt="@attraction.Name" />
+                    <div class="card-body">
+                        <h5 class="card-title">@attraction.Name</h5>
+                        <p class="card-text">@attraction.ShortDescription</p>
+                        <a asp-controller="Attractions" asp-action="Details" asp-route-id="@attraction.Id"
+                           class="btn btn-outline-primary">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

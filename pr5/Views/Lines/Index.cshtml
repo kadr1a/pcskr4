@@ -1,0 +1,106 @@
+@model IEnumerable<ProductionLine>
+@{
+    ViewData["Title"] = "Производственные линии";
+    var products = ViewBag.Products as SelectList;
+}
+
+<h1 class="mb-3">Интерактивная панель линий</h1>
+
+<div class="row g-3 mb-4">
+    @foreach (var line in Model)
+    {
+        var active = line.Status == "Active";
+        <div class="col-md-4">
+            <div class="card h-100 @(active ? "border-success" : "border-secondary")">
+                <div class="card-header d-flex justify-content-between">
+                    <strong>@line.Name</strong>
+                    <span class="badge @(active ? "bg-success" : "bg-secondary")">
+                        @(active ? "Работает" : "Остановлена")
+                    </span>
+                </div>
+                <div class="card-body">
+                    <p><strong>Текущий продукт:</strong> @(line.CurrentWorkOrder?.Product?.Name ?? "—")</p>
+                    <p><strong>Прогресс:</strong> @(line.CurrentWorkOrder?.ProgressPercent ?? 0)%</p>
+                    <p><strong>Коэфф. эффективности:</strong> @line.EfficiencyFactor</p>
+
+                    <form asp-action="SetEfficiency" method="post" class="row g-1 mb-2">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@line.Id" />
+                        <div class="col-8">
+                            <input name="efficiencyFactor" type="number" step="0.1" min="0.5" max="2"
+                                   class="form-control form-control-sm" value="@line.EfficiencyFactor" />
+                        </div>
+                        <div class="col-4">
+                            <button class="btn btn-sm btn-outline-primary w-100">OK</button>
+                        </div>
+                    </form>
+
+                    <div class="d-flex flex-wrap gap-1 mb-2">
+                        <form asp-action="SetStatus" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@line.Id" />
+                            <input type="hidden" name="status" value="Active" />
+                            <button class="btn btn-sm btn-success" @(active ? "disabled" : "")>Запустить линию</button>
+                        </form>
+                        <form asp-action="StopLine" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@line.Id" />
+                            <button class="btn btn-sm btn-danger" @(!active ? "disabled" : "")>Остановить</button>
+                        </form>
+                    </div>
+
+                    <form asp-action="StartLine" method="post" class="border-top pt-2">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="lineId" value="@line.Id" />
+                        <div class="mb-1">
+                            <select name="productId" class="form-select form-select-sm" asp-items="products" required></select>
+                        </div>
+                        <div class="input-group input-group-sm mb-1">
+                            <input name="quantity" type="number" min="1" value="1" class="form-control" required />
+                            <button class="btn btn-primary">Заказ на линию</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<h4>Расписание заказов (перенос срока)</h4>
+
+<table class="table table-sm">
+    <thead>
+        <tr>
+            <th>№ заказа</th>
+            <th>Линия</th>
+            <th>Продукт</th>
+            <th>Начало</th>
+            <th>Окончание</th>
+            <th>Новая дата начала</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var line in Model)
+        {
+            @foreach (var order in line.WorkOrders.Where(w => w.Status != "Cancelled" && w.Status != "Completed"))
+            {
+                <tr>
+                    <td>@order.Id</td>
+                    <td>@line.Name</td>
+                    <td>@order.Product?.Name</td>
+                    <td>@order.StartDate.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@order.EstimatedEndDate.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>
+                        <form asp-action="Reschedule" method="post" class="d-flex gap-1">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="orderId" value="@order.Id" />
+                            <input name="newStartDate" type="datetime-local" class="form-control form-control-sm"
+                                   value="@order.StartDate.ToString("yyyy-MM-ddTHH:mm")" />
+                            <button class="btn btn-sm btn-outline-secondary">Перенести</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

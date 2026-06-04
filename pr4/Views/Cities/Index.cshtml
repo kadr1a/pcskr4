@@ -1,0 +1,42 @@
+@model IEnumerable<City>
+@{
+    ViewData["Title"] = "Города";
+}
+
+<h1 class="mb-4">Туристический путеводитель</h1>
+
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md-8">
+        <input type="search" name="search" value="@ViewBag.Search" class="form-control"
+               placeholder="Поиск по названию города..." />
+    </div>
+    <div class="col-md-4">
+        <button type="submit" class="btn btn-primary me-2">Найти</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Сбросить</a>
+    </div>
+</form>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Города не найдены. Измените запрос поиска.</div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        @foreach (var city in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <img src="@city.ImageUrl" class="card-img-top city-card-img" alt="@city.Name" />
+                    <div class="card-body">
+                        <h5 class="card-title">@city.Name</h5>
+                        <p class="text-muted mb-1">@city.Region</p>
+                        <p class="mb-2"><strong>Население:</strong> @city.Population.ToString("N0")</p>
+                        <p class="card-text">@city.ShortDescription</p>
+                        <a asp-action="Details" asp-route-id="@city.Id" class="btn btn-primary">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

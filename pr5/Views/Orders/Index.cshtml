@@ -1,0 +1,99 @@
+@model IEnumerable<WorkOrder>
+@{
+    ViewData["Title"] = "Заказы";
+    var products = ViewBag.Products as SelectList;
+    var lines = ViewBag.Lines as SelectList;
+
+    string StatusBadge(string status) => status switch
+    {
+        "Pending" => "bg-secondary",
+        "InProgress" => "bg-primary",
+        "Completed" => "bg-success",
+        "Cancelled" => "bg-danger",
+        _ => "bg-light text-dark"
+    };
+
+    string StatusRu(string status) => status switch
+    {
+        "Pending" => "Ожидает",
+        "InProgress" => "В работе",
+        "Completed" => "Завершён",
+        "Cancelled" => "Отменён",
+        _ => status
+    };
+}
+
+<h1 class="mb-3">Панель заказов</h1>
+
+<div class="card mb-4">
+    <div class="card-header">Создать заказ</div>
+    <div class="card-body">
+        <form asp-action="Create" method="post" class="row g-2" id="orderForm">
+            @Html.AntiForgeryToken()
+            <div class="col-md-4">
+                <label class="form-label">Продукт</label>
+                <select name="productId" id="productSelect" class="form-select" asp-items="products" required></select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Количество</label>
+                <input name="quantity" id="quantityInput" type="number" min="1" value="1" class="form-control" required />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Линия (доступные)</label>
+                <select name="lineId" class="form-select" asp-items="lines">
+                    <option value="">— не назначать —</option>
+                </select>
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100">Создать</button>
+            </div>
+            <div class="col-12">
+                <small class="text-muted" id="estimateHint">Срок рассчитывается при создании (время = количество × мин/шт / коэфф. эффективности).</small>
+            </div>
+        </form>
+    </div>
+</div>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>№</th>
+            <th>Продукт</th>
+            <th>Кол-во</th>
+            <th>Статус</th>
+            <th>Прогресс</th>
+            <th>Срок выполнения</th>
+            <th>Линия</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var o in Model)
+        {
+            <tr>
+                <td>@o.Id</td>
+                <td>@o.Product.Name</td>
+                <td>@o.Quantity</td>
+                <td><span class="badge @StatusBadge(o.Status)">@StatusRu(o.Status)</span></td>
+                <td>@o.ProgressPercent%</td>
+                <td>@o.EstimatedEndDate.ToString("dd.MM.yyyy HH:mm")</td>
+                <td>@(o.ProductionLine?.Name ?? "—")</td>
+                <td class="text-nowrap">
+                    @if (o.Status is "Pending" or "InProgress")
+                    {
+                        <form asp-action="Start" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@o.Id" />
+                            <button class="btn btn-sm btn-success" @(o.Status == "InProgress" ? "disabled" : "")>Запустить</button>
+                        </form>
+                        <form asp-action="Cancel" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@o.Id" />
+                            <button class="btn btn-sm btn-outline-danger">Отменить</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

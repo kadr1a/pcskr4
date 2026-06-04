@@ -1,0 +1,83 @@
+{
+  "format": 1,
+  "restore": {
+    "/Users/ekaterinamusarieva/pcs/pr5/ProductionSystem.csproj": {}
+  },
+  "projects": {
+    "/Users/ekaterinamusarieva/pcs/pr5/ProductionSystem.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/ekaterinamusarieva/pcs/pr5/ProductionSystem.csproj",
+        "projectName": "ProductionSystem",
+        "projectPath": "/Users/ekaterinamusarieva/pcs/pr5/ProductionSystem.csproj",
+        "packagesPath": "/var/folders/jh/pdkng2w53xjcsztn9gp__gfh0000gn/T/cursor-sandbox-cache/27cb6438e0368d84967c20774dd091cd/nuget",
+        "outputPath": "/Users/ekaterinamusarieva/pcs/pr5/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/ekaterinamusarieva/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "Microsoft.EntityFrameworkCore.Design": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[9.0.4, )"
+            },
+            "Microsoft.EntityFrameworkCore.Sqlite": {
+              "target": "Package",
+              "version": "[9.0.4, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.305/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

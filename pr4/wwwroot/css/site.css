@@ -1,0 +1,24 @@
+html {
+  font-size: 14px;
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  white-space: nowrap;
+  line-height: 60px;
+}
+
+.city-card-img,
+.attraction-card-img {
+  height: 200px;
+  object-fit: cover;
+  background: #e9ecef;
+}

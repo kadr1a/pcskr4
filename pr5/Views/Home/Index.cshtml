@@ -1,0 +1,58 @@
+﻿@{
+    ViewData["Title"] = "Главная";
+}
+
+<div class="text-center py-4">
+    <h1>Интерактивная система управления производством</h1>
+    <p class="lead">Практическое занятие №5 — ASP.NET Core MVC + Web API + Entity Framework Core</p>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-3">
+        <div class="card h-100 border-primary">
+            <div class="card-body">
+                <h5 class="card-title">Материалы</h5>
+                <p class="card-text">Склад, низкий запас, пополнение.</p>
+                <a asp-controller="Materials" asp-action="Index" class="btn btn-primary">Открыть</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100 border-success">
+            <div class="card-body">
+                <h5 class="card-title">Продукты</h5>
+                <p class="card-text">Каталог и привязка материалов.</p>
+                <a asp-controller="Products" asp-action="Index" class="btn btn-success">Открыть</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100 border-warning">
+            <div class="card-body">
+                <h5 class="card-title">Заказы</h5>
+                <p class="card-text">Создание и контроль выполнения.</p>
+                <a asp-controller="Orders" asp-action="Index" class="btn btn-warning">Открыть</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100 border-info">
+            <div class="card-body">
+                <h5 class="card-title">Линии</h5>
+                <p class="card-text">Статус, эффективность, расписание.</p>
+                <a asp-controller="Lines" asp-action="Index" class="btn btn-info">Открыть</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <h4>REST API</h4>
+    <ul class="small text-muted">
+        <li><code>GET /api/materials?low_stock=true</code></li>
+        <li><code>GET /api/products?category=...</code></li>
+        <li><code>GET /api/lines?available=true</code></li>
+        <li><code>GET /api/orders?status=active&amp;date=today</code></li>
+        <li><code>POST /api/calculate/production</code></li>
+    </ul>
+</div>
